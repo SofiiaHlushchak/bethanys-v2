@@ -7,19 +7,26 @@ import {
     Image,
     ScrollView,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const Home = () => {
-    const pieA = require("../assets/images/caramel.jpg");
-    const pieB = require("../assets/images/chocolate.jpg");
-    const pieC = require("../assets/images/pistache.jpg");
+    const pieA = require("../assets/shutterstock_583548499.jpg");
+    const pieB = require("../assets/shutterstock_710266606.jpg");
+    const insets = useSafeAreaInsets();
+
     return (
-        <View style={styles.container}>
+        <ScrollView
+            style={{
+                paddingBottom: insets.bottom + 30,
+                backgroundColor: "white",
+            }}
+        >
             <Image
-                source={require("../assets/images/carousel1.jpg")}
+                source={require("../assets/shutterstock_682604449.jpg")}
                 style={styles.heroStyle}
             />
             <Image
-                source={require("../assets/images/logo.png")}
+                source={require("../assets/bethanys-pie-shop-logo_logomark.png")}
                 style={styles.logoMarkStyle}
             />
             <Text style={styles.pageTitle}>Pies of the week</Text>
@@ -33,12 +40,11 @@ const Home = () => {
                 />
                 <PieDisplay pieImage={pieB} product="Chocolate Cheese Cake" />
             </View>
-        </View>
+        </ScrollView>
     );
 };
 
 const styles = StyleSheet.create({
-    container: { paddingBottom: 200 },
     heroStyle: {
         width: "100%",
         ...Platform.select({
@@ -105,6 +111,7 @@ const styles = StyleSheet.create({
     },
     pieRow: {
         flexDirection: "row",
+        flexWrap: "wrap",
         ...Platform.select({
             android: {
                 justifyContent: "space-between",

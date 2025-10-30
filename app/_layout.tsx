@@ -3,12 +3,7 @@ import { useEffect } from "react";
 import "react-native-reanimated";
 import { useFonts } from "expo-font";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { ScrollView, StyleSheet } from "react-native";
-import {
-    setStatusBarBackgroundColor,
-    setStatusBarStyle,
-    setStatusBarTranslucent,
-} from "expo-status-bar";
+import { StatusBar } from "expo-status-bar";
 import Header from "@/shared/components/Header/Header";
 import Footer from "@/shared/components/Footer/Footer";
 
@@ -19,6 +14,7 @@ import {
     WorkSans_700Bold,
     WorkSans_900Black,
 } from "@expo-google-fonts/work-sans";
+import { BethanyProvider } from "../context/bethanyContext";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -35,10 +31,6 @@ export default function RootLayout() {
         if (fontsLoaded) {
             SplashScreen.hideAsync();
         }
-
-        setStatusBarBackgroundColor("#36302c", false);
-        setStatusBarStyle("light");
-        setStatusBarTranslucent(false);
     }, [fontsLoaded]);
 
     if (!fontsLoaded) {
@@ -46,20 +38,19 @@ export default function RootLayout() {
     }
 
     return (
-        <SafeAreaProvider>
-            <SafeAreaView style={{ flex: 1 }}>
-                <ScrollView contentContainerStyle={styles.scrollContent}>
+        <BethanyProvider>
+            <SafeAreaProvider>
+                <StatusBar
+                    style="dark"
+                    backgroundColor="#d77948"
+                    translucent={false}
+                />
+                <SafeAreaView style={{ flex: 1, backgroundColor: "#d77948" }}>
                     <Header />
                     <Slot />
                     <Footer />
-                </ScrollView>
-            </SafeAreaView>
-        </SafeAreaProvider>
+                </SafeAreaView>
+            </SafeAreaProvider>
+        </BethanyProvider>
     );
 }
-
-const styles = StyleSheet.create({
-    scrollContent: {
-        flexGrow: 1,
-    },
-});

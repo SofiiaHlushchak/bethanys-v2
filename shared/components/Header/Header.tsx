@@ -1,23 +1,62 @@
-import { View, Text, StyleSheet, Image } from "react-native";
-import { AntDesign, Feather } from "@expo/vector-icons";
+import {
+    StyleSheet,
+    View,
+    Image,
+    Text,
+    TouchableWithoutFeedback,
+    Platform,
+} from "react-native";
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { AntDesign, Feather, FontAwesome } from "@expo/vector-icons";
+import { useBethany } from "@/context/bethanyContext";
+import Logo from "../../../assets/bethanys-pie-shop-logo_horiz-white.png";
 
 const Header = () => {
-    console.log("hader");
+    const router = useRouter();
+    //added for login
+    const { toggleLogin, isLoggedIn, getUser } = useBethany();
+
+    useEffect(() => {
+        console.log("getUser function running");
+        getUser();
+    }, [isLoggedIn]);
+
+    let display = isLoggedIn ? (
+        <FontAwesome name="user-circle-o" size={24} color="black" />
+    ) : (
+        <AntDesign style={styles.menu} name="user" size={24} color="white" />
+    );
+
     return (
         <View style={styles.header}>
-            <Image
-                source={require("../../../assets/images/main-logo.png")}
-                style={styles.logoStyle}
-            />
+            <TouchableWithoutFeedback
+                onPress={() => {
+                    router.replace("/");
+                }}
+            >
+                <Image source={Logo} style={styles.logoStyle} />
+            </TouchableWithoutFeedback>
             <Text style={styles.menu}>Shop</Text>
-            <Text style={styles.menu}>Contact</Text>
-            <Text style={styles.menu}>Register</Text>
-            <AntDesign
-                name="user"
+            <Text
                 style={styles.menu}
-                size={24}
-                color="white"
-            />
+                onPress={() => {
+                    router.push("/contact");
+                }}
+            >
+                Contact
+            </Text>
+            <Text
+                style={styles.menu}
+                onPress={() => {
+                    router.push("/register");
+                }}
+            >
+                Register
+            </Text>
+            <Text style={styles.menu} onPress={toggleLogin}>
+                {display}
+            </Text>
             <Feather
                 name="shopping-cart"
                 style={styles.menu}
@@ -39,11 +78,17 @@ const styles = StyleSheet.create({
         flexDirection: "row",
     },
     menu: {
-        paddingHorizontal: 25,
         color: "#ffffff",
         fontFamily: "WorkSans_700Bold",
         fontWeight: 700,
         textTransform: "uppercase",
+        ...Platform.select({
+            ios: { paddingHorizontal: 10 },
+            android: { paddingHorizontal: 10 },
+            default: {
+                paddingHorizontal: 25,
+            },
+        }),
     },
 });
 

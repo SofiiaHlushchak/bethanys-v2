@@ -1,14 +1,40 @@
-import { View, Text, StyleSheet, Dimensions, Platform } from "react-native";
+import { useRouter } from "expo-router";
+import {
+    View,
+    Text,
+    StyleSheet,
+    Dimensions,
+    Platform,
+    Image,
+} from "react-native";
+import smallLogo from "../../../assets/bethanys-pie-shop-logo_extra-4-black.png";
 
 const windowDimensions = Dimensions.get("window");
 const winHeight = windowDimensions.height;
+
 const Footer = () => {
+    const router = useRouter();
     return (
         <View style={styles.footer}>
-            <Text style={styles.menu}>about</Text>
-            <Text style={styles.menu}>news</Text>
-            <Text style={styles.menu}>blog</Text>
-            <Text style={styles.menu}>youtube</Text>
+            <Image source={smallLogo} style={styles.smallLogoStyle} />
+            <Text
+                style={styles.menu}
+                onPress={() => {
+                    router.push("/about");
+                }}
+            >
+                ABOUT
+            </Text>
+            <Text
+                style={styles.menu}
+                onPress={() => {
+                    router.push("/news");
+                }}
+            >
+                NEWS
+            </Text>
+            <Text style={styles.menu}>BLOG</Text>
+            <Text style={styles.menu}>YOUTUBE</Text>
         </View>
     );
 };
@@ -28,7 +54,7 @@ const styles = StyleSheet.create({
             },
             ios: {
                 position: "absolute",
-                top: winHeight - 50,
+                top: winHeight - 70,
             },
             default: {
                 position: "relative",
@@ -42,6 +68,21 @@ const styles = StyleSheet.create({
         fontFamily: "WorkSans_700Bold",
         fontWeight: 700,
         textTransform: "uppercase",
+    },
+    smallLogoStyle: {
+        height: 30,
+        width: 30,
+        ...Platform.select({
+            android: {
+                marginLeft: 23,
+            },
+            ios: {
+                marginLeft: 23,
+            },
+            default: {
+                left: "-35%",
+            },
+        }),
     },
 });
 

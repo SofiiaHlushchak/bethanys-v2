@@ -37,8 +37,13 @@ const Home = () => {
                 <PieDisplay
                     pieImage={pieA}
                     product="Caramel Popcorn Cheese Cake"
+                    prodId="CP-01"
                 />
-                <PieDisplay pieImage={pieB} product="Chocolate Cheese Cake" />
+                <PieDisplay
+                    pieImage={pieB}
+                    product="Chocolate Cheese Cake"
+                    prodId="CP-02"
+                />
             </View>
         </ScrollView>
     );

@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-import { grabAllStories, Story } from "../shared/components/newsData/newsData";
+import { grabAllStories, Story } from "../shared/mock-data/newsData/newsData";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const NewsItem = ({

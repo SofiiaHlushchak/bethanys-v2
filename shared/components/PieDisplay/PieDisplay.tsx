@@ -1,3 +1,4 @@
+import { ProductType, useBethany } from "@/context/bethanyContext";
 import {
     View,
     Text,
@@ -5,6 +6,7 @@ import {
     Dimensions,
     Platform,
     Image,
+    ImageProps,
 } from "react-native";
 
 const windowDimensions = Dimensions.get("window");
@@ -13,13 +15,30 @@ const computerImagesWidth = windWidth / 2;
 
 const computerImagesHeight = computerImagesWidth - 215;
 
-const PieDisplay = ({ pieImage, product }: any) => {
+const PieDisplay = ({
+    pieImage,
+    product,
+    prodId,
+}: {
+    pieImage: ImageProps;
+    product: string;
+    prodId: string;
+}) => {
+    const { addToCart } = useBethany();
+
     return (
         <View style={styles.container}>
             <Image source={pieImage} style={styles.pieStyle} />
 
             <View style={styles.addButton}>
-                <Text style={styles.addText}>+ Add to Cart</Text>
+                <Text
+                    style={styles.addText}
+                    onPress={() => {
+                        addToCart(prodId);
+                    }}
+                >
+                    + Add to Cart
+                </Text>
             </View>
             <View style={styles.product}>
                 <Text style={styles.textProduct}>{product}</Text>

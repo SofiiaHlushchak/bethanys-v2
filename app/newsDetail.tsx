@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { useEffect, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { grabOneStory, Story } from "../shared/components/newsData/newsData";
+import { grabOneStory, Story } from "../shared/mock-data/newsData/newsData";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const boundedHeight = Dimensions.get("window").height;

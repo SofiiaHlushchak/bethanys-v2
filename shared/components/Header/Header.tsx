@@ -14,8 +14,14 @@ import Logo from "../../../assets/bethanys-pie-shop-logo_horiz-white.png";
 
 const Header = () => {
     const router = useRouter();
-    //added for login
-    const { toggleLogin, isLoggedIn, getUser } = useBethany();
+    const {
+        toggleLogin,
+        getUser,
+        isLoggedIn,
+        toggleCart,
+        cartLoaded,
+        getCartCount,
+    } = useBethany();
 
     useEffect(() => {
         console.log("getUser function running");
@@ -28,6 +34,12 @@ const Header = () => {
         <AntDesign style={styles.menu} name="user" size={24} color="white" />
     );
 
+    let cartDisplay = cartLoaded ? (
+        <Feather name="shopping-cart" size={24} color="black" />
+    ) : (
+        <Feather name="shopping-cart" size={24} color="white" />
+    );
+
     return (
         <View style={styles.header}>
             <TouchableWithoutFeedback
@@ -37,7 +49,14 @@ const Header = () => {
             >
                 <Image source={Logo} style={styles.logoStyle} />
             </TouchableWithoutFeedback>
-            <Text style={styles.menu}>Shop</Text>
+            <Text
+                style={styles.menu}
+                onPress={() => {
+                    router.push("/shop");
+                }}
+            >
+                Shop
+            </Text>
             <Text
                 style={styles.menu}
                 onPress={() => {
@@ -57,12 +76,10 @@ const Header = () => {
             <Text style={styles.menu} onPress={toggleLogin}>
                 {display}
             </Text>
-            <Feather
-                name="shopping-cart"
-                style={styles.menu}
-                size={24}
-                color="white"
-            />
+            <Text style={styles.menu} onPress={toggleCart}>
+                {cartDisplay}
+                {getCartCount()}
+            </Text>
         </View>
     );
 };

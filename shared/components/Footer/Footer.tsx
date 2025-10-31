@@ -8,12 +8,17 @@ import {
     Image,
 } from "react-native";
 import smallLogo from "../../../assets/bethanys-pie-shop-logo_extra-4-black.png";
+import * as WebBrowser from "expo-web-browser";
 
 const windowDimensions = Dimensions.get("window");
 const winHeight = windowDimensions.height;
 
 const Footer = () => {
     const router = useRouter();
+    const bethanyTube = () => {
+        WebBrowser.openBrowserAsync("https://www.youtube.com/@pluralsight");
+    };
+
     return (
         <View style={styles.footer}>
             <Image source={smallLogo} style={styles.smallLogoStyle} />
@@ -33,8 +38,17 @@ const Footer = () => {
             >
                 NEWS
             </Text>
-            <Text style={styles.menu}>BLOG</Text>
-            <Text style={styles.menu}>YOUTUBE</Text>
+            <Text
+                style={styles.menu}
+                onPress={() => {
+                    router.push("/Blog");
+                }}
+            >
+                BLOG
+            </Text>
+            <Text style={styles.menu} onPress={bethanyTube}>
+                YOUTUBE
+            </Text>
         </View>
     );
 };
